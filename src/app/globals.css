@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f8f8f6;
+  --ink: #16140f;
+  --ink-soft: rgba(22, 20, 15, 0.62);
+  --ink-faint: rgba(22, 20, 15, 0.38);
+  --hairline: rgba(0, 0, 0, 0.1);
+  --hairline-strong: rgba(0, 0, 0, 0.18);
+  --accent: #b2500a;
+  --obsidian: #0b0b0c;
+  --obsidian-ink: #f4f3ef;
+  --obsidian-soft: rgba(244, 243, 239, 0.6);
+  --obsidian-hairline: rgba(255, 255, 255, 0.12);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-accent: var(--accent);
+  --color-obsidian: var(--obsidian);
+  --color-obsidian-ink: var(--obsidian-ink);
+  --color-obsidian-soft: var(--obsidian-soft);
+  --color-obsidian-hairline: var(--obsidian-hairline);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01" on, "cv11" on;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---- Editorial utilities ---- */
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  font-weight: 700;
+}
+
+/* ---- Marquee ---- */
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 36s linear infinite;
+  will-change: transform;
+}
+
+[data-motion="off"] .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation-play-state: paused;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
