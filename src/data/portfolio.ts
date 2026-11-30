@@ -14,7 +14,7 @@ export const site = {
   resume: "/resume.pdf",
   metaTitle: "Harshith Kanna — Engineer, Researcher, Systems Builder",
   metaDescription:
-    "Full-stack SaaS platforms, 3D LiDAR spatial pipelines, and applied AI systems. Final-year CSE at IIIT Sonepat.",
+    "Full-stack SaaS platforms, 3D LiDAR spatial pipelines, and applied AI systems. B.Tech IT student at IIIT Sonepat.",
 };
 
 export const nav = [
@@ -64,7 +64,7 @@ export const hero = {
 export const person = {
   eyebrow: "01 / THE PERSON BEHIND THE WORK",
   statementLines: ["Code is the starting point.", "Precision is the point."],
-  bio: "Final-year B.Tech Computer Science & Engineering student at IIIT Sonepat (CGPA: 7.23). I bridge full-stack product engineering with mathematical rigor — moving from multi-tenant SaaS architectures and API security debugging to 3D point cloud geometry and embedded hardware prototypes.",
+  bio: "B.Tech Information Technology student at IIIT Sonepat (expected May 2027). I bridge full-stack product engineering with mathematical rigor — moving from multi-tenant SaaS architectures and API security debugging to 3D point cloud geometry and embedded hardware prototypes.",
 };
 
 export type Pillar = {
@@ -120,8 +120,8 @@ export const work = {
       kicker: "PROPOSED TECHNIQUE · GEOSPATIAL AI & 3D POINT CLOUDS",
       title: "3D LiDAR & GIS Building Facade Solar Potential Pipeline",
       narrative:
-        "Built a voxel-free 3D spatial pipeline for the IIT Roorkee campus (29.86°N, 77.89°E). Reprojected .las/.laz point clouds to UTM Zone 44N (EPSG:32644) and engineered scipy.spatial.cKDTree normal estimation with pvlib solar geometry simulations — quantifying 34,741.48 m² of rooftop and 8,674.09 m² of facade solar potential without 2D YOLO heuristics.",
-      stack: ["Python", "Open3D", "laspy", "rasterio", "pvlib", "QGIS", "CloudCompare"],
+        "Engineered an automated geospatial and computer-vision pipeline for the IIT Roorkee campus (29.86°N, 77.89°E). Reprojected .las/.laz point clouds to UTM Zone 44N (EPSG:32644), used YOLO semantic segmentation to isolate usable wall surfaces and compute Window-to-Wall Ratios, and integrated extracted 3D facade geometry with pvlib solar irradiance models and ray-tracing shading simulations — quantifying 34,741.48 m² of rooftop and 8,674.09 m² of facade solar potential with Building-Integrated Photovoltaic (BIPV) yield estimates.",
+      stack: ["Python", "Open3D", "laspy", "rasterio", "pvlib", "YOLO", "QGIS", "CloudCompare"],
       cta: {
         label: "View outputs & visualizations",
         href: "https://drive.google.com/drive/folders/1la1RbFXJWWZFArIYZcDtLJHJaki4pUn1?usp=drive_link",
@@ -259,7 +259,7 @@ export const milestones = {
       marker: "TODAY / NEXT",
       title: "Open for SDE, AI/ML & Data Roles",
       description:
-        "Completing B.Tech CSE at IIIT Sonepat and seeking high-ownership engineering teams building scalable software or spatial/AI systems.",
+        "Completing B.Tech IT at IIIT Sonepat (May 2027) and seeking high-ownership engineering teams building scalable software or spatial/AI systems.",
     },
   ],
 };
