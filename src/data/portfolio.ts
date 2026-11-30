@@ -8,9 +8,9 @@ export const site = {
   role: "Engineer. Researcher. Systems Builder.",
   location: "Sonepat / India",
   institute: "IIIT Sonepat",
-  email: "harshithkanna14@gmail.com",
+  email: "harshith.1250@gmail.com",
   github: "https://github.com/cypher-stack14",
-  linkedin: "https://www.linkedin.com/in/harshith-kanna",
+  linkedin: "https://www.linkedin.com/in/harshith-kanna-65439528a/",
   resume: "/resume.pdf",
   metaTitle: "Harshith Kanna — Engineer, Researcher, Systems Builder",
   metaDescription:
