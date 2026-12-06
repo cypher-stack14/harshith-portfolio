@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --paper: #f8f8f6;
   --ink: #16140f;
   --ink-soft: rgba(22, 20, 15, 0.62);
@@ -9,6 +10,21 @@
   --hairline-strong: rgba(0, 0, 0, 0.18);
   --accent: #b2500a;
   --obsidian: #0b0b0c;
+  --obsidian-ink: #f4f3ef;
+  --obsidian-soft: rgba(244, 243, 239, 0.6);
+  --obsidian-hairline: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0c0c0d;
+  --ink: #f2f1ec;
+  --ink-soft: rgba(242, 241, 236, 0.64);
+  --ink-faint: rgba(242, 241, 236, 0.4);
+  --hairline: rgba(255, 255, 255, 0.1);
+  --hairline-strong: rgba(255, 255, 255, 0.22);
+  --accent: #e8702a;
+  --obsidian: #151517;
   --obsidian-ink: #f4f3ef;
   --obsidian-soft: rgba(244, 243, 239, 0.6);
   --obsidian-hairline: rgba(255, 255, 255, 0.12);
@@ -41,6 +57,7 @@ body {
   font-family: var(--font-sans);
   font-feature-settings: "ss01" on, "cv11" on;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 ::selection {

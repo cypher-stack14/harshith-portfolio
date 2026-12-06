@@ -2,9 +2,11 @@
 
 import { nav, site } from "@/data/portfolio";
 import { useMotionPreference } from "./MotionProvider";
+import { useTheme } from "./ThemeProvider";
 
 export function Header() {
   const { motionEnabled, toggleMotion } = useMotionPreference();
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <header className="sticky top-0 z-50 border-b border-hairline bg-paper/85 backdrop-blur-md">
@@ -39,6 +41,18 @@ export function Header() {
           >
             Let&rsquo;s talk
           </a>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-pressed={theme === "dark"}
+            aria-label={
+              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+            }
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-hairline-strong text-[13px] text-ink-soft transition-colors hover:text-ink"
+          >
+            <span aria-hidden>{theme === "dark" ? "☀" : "☾"}</span>
+          </button>
 
           <button
             type="button"
