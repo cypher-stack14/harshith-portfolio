@@ -266,6 +266,16 @@ export const milestones = {
 
 export const footer = {
   eyebrow: "05 / THE NEXT CHAPTER — LET'S MAKE IT MATTER",
-  headline: "Something great starts with a hello.",
-  metaBar: "© 2026 HARSHITH KANNA · BUILT WITH INTENT · SONEPAT / INDIA ↗ THE WORLD",
+  availability: "OPEN FOR SDE, AI/ML & DATA ROLES",
+  headlineLines: ["Something great", "starts with a hello."],
+  emailLabel: "DROP A LINE · CLICK TO COPY",
+  note: "Usually replies within 24 hours. For roles, research, or a build worth arguing about.",
+  links: [
+    { index: "01", label: "GitHub", handle: "@cypher-stack14", hrefKey: "github" },
+    { index: "02", label: "LinkedIn", handle: "harshith-kanna", hrefKey: "linkedin" },
+    { index: "03", label: "Resume", handle: "PDF · 2026", hrefKey: "resume" },
+  ] as const,
+  metaBar: "© 2026 HARSHITH KANNA · BUILT WITH INTENT",
+  metaLocation: "SONEPAT / INDIA ↗ THE WORLD",
+  backToTop: "BACK TO TOP",
 };
