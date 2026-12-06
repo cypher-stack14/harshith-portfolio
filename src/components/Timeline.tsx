@@ -3,14 +3,25 @@ import { Reveal } from "./Reveal";
 
 export function Timeline() {
   return (
-    <section id="milestones" className="border-b border-hairline">
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
+    <section id="milestones" className="relative overflow-hidden border-b border-hairline">
+      <span
+        aria-hidden
+        className="numeral-ghost absolute -left-8 top-10 hidden text-[20rem] lg:block"
+      >
+        04
+      </span>
+
+      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
         <Reveal>
-          <p className="eyebrow text-ink-faint">{milestones.eyebrow}</p>
+          <p className="eyebrow tick pl-4 text-ink-faint">{milestones.eyebrow}</p>
           <h2 className="display mt-6 text-5xl text-ink sm:text-6xl">
-            {milestones.headlineLines.map((line) => (
+            {milestones.headlineLines.map((line, i) => (
               <span key={line} className="block">
-                {line}
+                {i === milestones.headlineLines.length - 1 ? (
+                  <em className="text-ink-soft">{line}</em>
+                ) : (
+                  line
+                )}
               </span>
             ))}
           </h2>

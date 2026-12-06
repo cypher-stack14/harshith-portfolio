@@ -37,6 +37,11 @@ export const hero = {
   name: "Harshith Kanna",
   intro:
     "I engineer full-stack SaaS platforms, 3D LiDAR spatial pipelines, and applied AI systems.",
+  annotations: {
+    topRight: "29.86°N / 77.89°E · LAST SCAN SITE",
+    bottomLeft: "EPSG:32644 · UTM ZONE 44N",
+    bottomRight: "FIG. 01 — LIVE TERRAIN SAMPLE",
+  },
   ctas: {
     primary: { label: "Explore my work", href: "#work" },
     secondary: { label: "Start a conversation", href: "#contact" },

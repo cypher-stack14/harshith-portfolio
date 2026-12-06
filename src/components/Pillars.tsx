@@ -10,10 +10,17 @@ export function Pillars() {
   const pillar = pillars[active];
 
   return (
-    <section id="person" className="border-b border-hairline">
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
+    <section id="person" className="relative overflow-hidden border-b border-hairline">
+      <span
+        aria-hidden
+        className="numeral-ghost absolute -left-6 bottom-4 hidden text-[20rem] lg:block"
+      >
+        01
+      </span>
+
+      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
         <Reveal>
-          <p className="eyebrow text-ink-faint">{person.eyebrow}</p>
+          <p className="eyebrow tick pl-4 text-ink-faint">{person.eyebrow}</p>
         </Reveal>
 
         <div className="mt-12 grid gap-14 lg:grid-cols-2">

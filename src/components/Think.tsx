@@ -3,10 +3,17 @@ import { Reveal } from "./Reveal";
 
 export function Think() {
   return (
-    <section id="think" className="border-b border-hairline">
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
+    <section id="think" className="relative overflow-hidden border-b border-hairline">
+      <span
+        aria-hidden
+        className="numeral-ghost absolute -right-10 bottom-8 hidden text-[20rem] lg:block"
+      >
+        03
+      </span>
+
+      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
         <Reveal>
-          <p className="eyebrow text-ink-faint">{think.eyebrow}</p>
+          <p className="eyebrow tick pl-4 text-ink-faint">{think.eyebrow}</p>
           <h2 className="display mt-6 text-5xl text-ink sm:text-6xl">
             {think.headlineLines.map((line, i) => (
               <span key={line} className="block">

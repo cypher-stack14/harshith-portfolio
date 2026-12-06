@@ -1,15 +1,28 @@
 "use client";
 
+import { motion, useScroll, useSpring } from "framer-motion";
 import { nav, site } from "@/data/portfolio";
+import { Magnetic } from "./Magnetic";
 import { useMotionPreference } from "./MotionProvider";
 import { useTheme } from "./ThemeProvider";
 
 export function Header() {
   const { motionEnabled, toggleMotion } = useMotionPreference();
   const { theme, toggleTheme } = useTheme();
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 150,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   return (
     <header className="sticky top-0 z-50 border-b border-hairline bg-paper/85 backdrop-blur-md">
+      <motion.div
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 h-px origin-left bg-accent"
+        style={{ scaleX: progress }}
+      />
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
         <a
           href="#top"
@@ -35,12 +48,16 @@ export function Header() {
             </a>
           ))}
 
-          <a
-            href="#contact"
-            className="hidden rounded-full border border-hairline-strong px-3.5 py-1.5 text-[13px] font-medium text-ink transition-colors hover:bg-ink hover:text-paper md:block"
-          >
-            Let&rsquo;s talk
-          </a>
+          <div className="hidden md:block">
+            <Magnetic>
+              <a
+                href="#contact"
+                className="block rounded-full border border-hairline-strong px-3.5 py-1.5 text-[13px] font-medium text-ink transition-colors hover:bg-ink hover:text-paper"
+              >
+                Let&rsquo;s talk
+              </a>
+            </Magnetic>
+          </div>
 
           <button
             type="button"

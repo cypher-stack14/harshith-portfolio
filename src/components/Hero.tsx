@@ -2,46 +2,79 @@
 
 import { motion } from "framer-motion";
 import { hero } from "@/data/portfolio";
+import { Magnetic } from "./Magnetic";
+import { PointField } from "./PointField";
 import { Reveal } from "./Reveal";
+
+const lineEase = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   return (
-    <section id="top" className="border-b border-hairline">
-      <div className="mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 sm:pb-24 sm:pt-20">
-        <Reveal>
-          <p className="eyebrow text-ink-faint">{hero.eyebrow}</p>
-        </Reveal>
+    <section id="top" className="relative overflow-hidden border-b border-hairline">
+      {/* Live terrain scan + survey grid, fading out toward the fold */}
+      <PointField className="absolute inset-0 h-full w-full" />
+      <div aria-hidden className="graticule pointer-events-none absolute inset-0" />
 
-        <Reveal delay={0.05}>
-          <p className="eyebrow mt-6 inline-block border border-hairline-strong px-3 py-1.5 text-ink-soft">
-            {hero.microTag}
-          </p>
-        </Reveal>
+      {/* Cartographic annotations pinned to the frame */}
+      <p
+        aria-hidden
+        className="eyebrow pointer-events-none absolute right-4 top-5 hidden text-ink-faint sm:right-6 md:block"
+      >
+        {hero.annotations.topRight}
+      </p>
+      <p
+        aria-hidden
+        className="eyebrow pointer-events-none absolute bottom-5 left-4 hidden text-ink-faint sm:left-6 md:block"
+      >
+        {hero.annotations.bottomLeft}
+      </p>
+      <p
+        aria-hidden
+        className="eyebrow pointer-events-none absolute bottom-5 right-4 hidden text-ink-faint sm:right-6 md:block"
+      >
+        {hero.annotations.bottomRight}
+      </p>
 
-        <h1 className="display mt-10 text-[13vw] text-ink sm:text-[9vw] lg:text-[7.5rem]">
-          {hero.headlineLines.map((line, i) => (
-            <motion.span
-              key={line}
-              className="block"
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.8,
-                delay: 0.1 + i * 0.12,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              {i === hero.headlineLines.length - 1 ? (
-                <em className="font-normal italic text-ink-soft">{line}</em>
-              ) : (
-                line
-              )}
-            </motion.span>
-          ))}
-        </h1>
+      <div className="relative mx-auto flex min-h-[88svh] max-w-7xl flex-col justify-between px-4 pb-20 pt-14 sm:px-6 sm:pt-20">
+        <div>
+          <Reveal>
+            <p className="eyebrow tick pl-4 text-ink-faint">{hero.eyebrow}</p>
+          </Reveal>
 
-        <Reveal delay={0.35}>
-          <div className="mt-12 grid gap-10 border-t border-hairline pt-10 lg:grid-cols-[1.2fr_1fr]">
+          <Reveal delay={0.05}>
+            <p className="eyebrow mt-6 inline-block border border-hairline-strong bg-paper/60 px-3 py-1.5 text-ink-soft backdrop-blur-sm">
+              {hero.microTag}
+            </p>
+          </Reveal>
+
+          {/* Asymmetric masthead: each line indents further, the last
+              line swings into the serif italic — the site's signature. */}
+          <h1 className="display mt-12 text-[12.5vw] text-ink sm:text-[9vw] lg:text-[7.25rem]">
+            {hero.headlineLines.map((line, i) => (
+              <span
+                key={line}
+                className="block overflow-hidden"
+                style={{ paddingLeft: `${i * 4.5}%` }}
+              >
+                <motion.span
+                  className="block"
+                  initial={{ y: "112%" }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.9, delay: 0.15 + i * 0.13, ease: lineEase }}
+                >
+                  {i === hero.headlineLines.length - 1 ? (
+                    <em className="text-accent">{line}</em>
+                  ) : (
+                    line
+                  )}
+                </motion.span>
+              </span>
+            ))}
+          </h1>
+        </div>
+
+        <Reveal delay={0.4}>
+          <div className="mt-16 grid gap-10 border-t border-hairline pt-10 lg:grid-cols-[1.2fr_1fr]">
             <div>
               <p className="font-display text-2xl font-bold tracking-tight text-ink">
                 {hero.name}
@@ -52,18 +85,22 @@ export function Hero() {
             </div>
 
             <div className="flex flex-wrap items-start gap-3 lg:justify-end">
-              <a
-                href={hero.ctas.primary.href}
-                className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper transition-opacity hover:opacity-80"
-              >
-                {hero.ctas.primary.label}
-              </a>
-              <a
-                href={hero.ctas.secondary.href}
-                className="rounded-full border border-hairline-strong px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
-              >
-                {hero.ctas.secondary.label}
-              </a>
+              <Magnetic>
+                <a
+                  href={hero.ctas.primary.href}
+                  className="block rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper transition-opacity hover:opacity-85"
+                >
+                  {hero.ctas.primary.label}
+                </a>
+              </Magnetic>
+              <Magnetic>
+                <a
+                  href={hero.ctas.secondary.href}
+                  className="block rounded-full border border-hairline-strong bg-paper/60 px-6 py-3 text-sm font-semibold text-ink backdrop-blur-sm transition-colors hover:bg-ink hover:text-paper"
+                >
+                  {hero.ctas.secondary.label}
+                </a>
+              </Magnetic>
               <a
                 href={hero.ctas.tertiary.href}
                 target="_blank"
@@ -82,16 +119,22 @@ export function Hero() {
           </div>
         </Reveal>
 
-        <div className="mt-16 grid border-t border-hairline sm:grid-cols-3">
+        {/* Stats as instrument readouts */}
+        <div className="mt-14 grid border-t border-hairline sm:grid-cols-3">
           {hero.stats.map((stat, i) => (
             <Reveal
               key={stat.value}
-              delay={0.1 + i * 0.1}
-              className={`border-b border-hairline py-8 sm:border-b-0 ${
+              delay={0.15 + i * 0.1}
+              className={`tick border-b border-hairline py-8 pl-4 sm:border-b-0 ${
                 i > 0 ? "sm:border-l sm:pl-8" : ""
               }`}
             >
-              <p className="display text-4xl text-ink sm:text-5xl">{stat.value}</p>
+              <p className="eyebrow text-ink-faint">
+                READOUT {String(i + 1).padStart(2, "0")}
+              </p>
+              <p className="display mt-3 text-4xl text-ink sm:text-5xl">
+                {stat.value}
+              </p>
               <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-soft">
                 {stat.caption}
               </p>

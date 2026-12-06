@@ -44,6 +44,7 @@
   --color-obsidian-hairline: var(--obsidian-hairline);
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
 }
 
@@ -79,6 +80,103 @@ body {
   letter-spacing: -0.035em;
   line-height: 0.98;
   font-weight: 700;
+}
+
+/* The signature type pairing: grotesk display with a swash of
+ * high-contrast serif italic on the emphasized line. */
+.display em,
+.serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 420;
+  letter-spacing: -0.015em;
+  font-variation-settings: "opsz" 72;
+}
+
+/* ---- Survey design language ---- */
+
+/* Fine film-grain so large flat fields never feel sterile. */
+.noise::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.3;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Cartographic graticule: faint survey grid behind key sections. */
+.graticule {
+  background-image:
+    linear-gradient(to right, var(--hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hairline) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: linear-gradient(to bottom, black 0%, black 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 72%,
+    transparent 100%
+  );
+}
+
+/* Registration tick (the surveyor's "+") for corners and markers. */
+.tick {
+  position: relative;
+}
+.tick::before,
+.tick::after {
+  content: "";
+  position: absolute;
+  background: var(--ink-faint);
+}
+.tick::before {
+  width: 13px;
+  height: 1px;
+  left: -6px;
+  top: 0;
+}
+.tick::after {
+  width: 1px;
+  height: 13px;
+  left: 0;
+  top: -6px;
+}
+
+/* Ghost numerals: enormous section indices drawn as outlines. */
+.numeral-ghost {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 350;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--hairline-strong);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Outlined project indices that flood with accent on hover. */
+.numeral-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink-faint);
+  transition: -webkit-text-stroke 0.35s ease, color 0.35s ease;
+}
+.group:hover .numeral-outline {
+  -webkit-text-stroke: 1.5px var(--accent);
+  color: var(--accent);
+}
+
+/* Link underline that draws itself from the left. */
+.draw-link {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 1.5px;
+  transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.draw-link:hover {
+  background-size: 100% 1.5px;
 }
 
 /* ---- Marquee ---- */
