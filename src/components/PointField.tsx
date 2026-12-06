@@ -4,10 +4,12 @@ import { useEffect, useRef } from "react";
 import { useMotionPreference } from "./MotionProvider";
 
 /**
- * The site's signature: a live LiDAR-style survey of the page itself.
- * A lattice of sample points undulates like terrain; the pointer acts
- * as the scanner, elevating and igniting the points it sweeps over.
- * Pure canvas 2D — no dependencies, DPR-aware, paused when offscreen.
+ * The site's signature: a LiDAR survey of terrain that isn't there.
+ * A world-space lattice of sample points is perspective-projected
+ * toward a horizon, waves give it 3D elevation, and the pointer acts
+ * as the scanner — lifting and igniting the terrain beneath it.
+ * Pure canvas 2D with a pinhole projection — no three.js, DPR-aware,
+ * paused offscreen, static when motion is off.
  */
 export function PointField({ className }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -25,8 +27,21 @@ export function PointField({ className }: { className?: string }) {
     let raf = 0;
     let running = false;
     let visible = true;
-    let spacing = 30;
-    const pointer = { x: -9999, y: -9999, active: false };
+
+    /* Camera: sits CAM_H above the ground plane, looking forward.
+     * A point (wx, wy, wz) projects to
+     *   sx = cx + (wx / wz) * F
+     *   sy = horizon + ((CAM_H - wy) / wz) * F               */
+    const CAM_H = 95;
+    const F = 300;
+    const Z_NEAR = 110;
+    const Z_FAR = 1500;
+    let step = 26;
+    let halfSpan = 900;
+    let cx = 0;
+    let horizon = 0;
+
+    const pointer = { wx: 0, wz: -1, active: false };
 
     let ink = "#16140f";
     let accent = "#b2500a";
@@ -45,7 +60,20 @@ export function PointField({ className }: { className?: string }) {
       height = rect.height;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
-      spacing = width < 640 ? 38 : 30;
+      cx = width / 2;
+      /* Horizon sits in the upper third; terrain fills the rest. */
+      horizon = height * 0.3;
+      step = width < 640 ? 34 : 26;
+      halfSpan = Math.max(width * 1.1, 760);
+    }
+
+    function elevation(wx: number, wz: number, time: number) {
+      return (
+        Math.sin(wx * 0.011 + time * 1.3) *
+          Math.cos(wz * 0.013 + time * 0.9) *
+          11 +
+        Math.sin((wx + wz) * 0.006 + time * 0.7) * 8
+      );
     }
 
     function draw(t: number) {
@@ -54,34 +82,44 @@ export function PointField({ className }: { className?: string }) {
       ctx.clearRect(0, 0, width, height);
 
       const time = motionEnabled ? t * 0.00055 : 0;
-      const radius = 190;
+      const liftRadius = 190;
 
-      for (let gx = spacing / 2; gx < width + spacing; gx += spacing) {
-        for (let gy = spacing / 2; gy < height + spacing; gy += spacing) {
-          /* Terrain: two offset waves, like contour elevation. */
-          const wave =
-            Math.sin(gx * 0.012 + time * 1.4) *
-              Math.cos(gy * 0.014 + time * 1.1) *
-              4 +
-            Math.sin((gx + gy) * 0.008 + time * 0.8) * 3;
+      /* Far-to-near so close points paint over distant ones. */
+      for (let wz = Z_FAR; wz >= Z_NEAR; wz -= step) {
+        const depth = (wz - Z_NEAR) / (Z_FAR - Z_NEAR); // 0 near → 1 far
+        for (let wx = -halfSpan; wx <= halfSpan; wx += step) {
+          let wy = elevation(wx, wz, time);
 
-          /* Scanner: pointer proximity lifts and ignites points. */
-          const dx = gx - pointer.x;
-          const dy = gy - pointer.y;
-          const dist = Math.hypot(dx, dy);
-          const lift =
-            pointer.active && dist < radius
-              ? (1 - dist / radius) ** 2 * 26
-              : 0;
+          /* Scanner: lift the terrain around the pointer's ground point. */
+          let heat = 0;
+          if (pointer.active) {
+            const dist = Math.hypot(wx - pointer.wx, wz - pointer.wz);
+            if (dist < liftRadius) {
+              const k = (1 - dist / liftRadius) ** 2;
+              wy += k * 55;
+              heat = k;
+            }
+          }
 
-          const y = gy - wave - lift;
-          const heat = lift / 26;
-          const size = 1 + heat * 1.6 + Math.max(wave, 0) * 0.08;
+          const p = F / wz;
+          const sx = cx + wx * p;
+          if (sx < -4 || sx > width + 4) continue;
+          const sy = horizon + (CAM_H - wy) * p;
+          if (sy < -4 || sy > height + 4) continue;
 
-          ctx.globalAlpha = Math.min(0.1 + Math.abs(wave) * 0.02 + heat * 0.75, 1);
+          const size = Math.max(0.4, (1 - depth) * 2.3 + heat * 1.4);
+          const fade = (1 - depth) ** 1.6;
+          /* Rows compress near the horizon (spacing ∝ 1/wz²); damp alpha
+           * by the projected row gap so overdraw never forms a band. */
+          const rowGap = (CAM_H * F * step) / (wz * wz);
+          const density = Math.min(rowGap / 4, 1);
+          ctx.globalAlpha = Math.min(
+            (0.06 + fade * 0.3) * density + heat * 0.65,
+            1,
+          );
           ctx.fillStyle = heat > 0.12 ? accent : ink;
           ctx.beginPath();
-          ctx.arc(gx, y, size, 0, Math.PI * 2);
+          ctx.arc(sx, sy, size, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -137,13 +175,26 @@ export function PointField({ className }: { className?: string }) {
 
     function onPointerMove(event: PointerEvent) {
       const rect = canvas!.getBoundingClientRect();
-      pointer.x = event.clientX - rect.left;
-      pointer.y = event.clientY - rect.top;
-      pointer.active =
-        pointer.x >= 0 &&
-        pointer.y >= 0 &&
-        pointer.x <= rect.width &&
-        pointer.y <= rect.height;
+      const sx = event.clientX - rect.left;
+      const sy = event.clientY - rect.top;
+      if (sx < 0 || sy < 0 || sx > rect.width || sy > rect.height) {
+        pointer.active = false;
+        return;
+      }
+      /* Unproject the screen point onto the ground plane (wy = 0). */
+      const dy = sy - horizon;
+      if (dy <= 2) {
+        pointer.active = false; // above the horizon — nothing to lift
+        return;
+      }
+      const wz = (CAM_H * F) / dy;
+      if (wz < Z_NEAR * 0.5 || wz > Z_FAR) {
+        pointer.active = false;
+        return;
+      }
+      pointer.wx = (sx - cx) * (wz / F);
+      pointer.wz = wz;
+      pointer.active = true;
       if (!motionEnabled) draw(0);
     }
 

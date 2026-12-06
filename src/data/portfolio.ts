@@ -32,14 +32,14 @@ export const marquee = {
 
 export const hero = {
   eyebrow: "01 / PRESENCE",
-  microTag: "ENGINEER. RESEARCHER. SYSTEMS BUILDER. · BASED IN INDIA · IIIT SONEPAT",
+  microLeft: "ENGINEER. RESEARCHER. SYSTEMS BUILDER.",
+  microRight: "BASED IN INDIA · IIIT SONEPAT",
   headlineLines: ["Technology is", "the starting point.", "Systems are the proof."],
   name: "Harshith Kanna",
   intro:
     "I engineer full-stack SaaS platforms, 3D LiDAR spatial pipelines, and applied AI systems.",
   annotations: {
-    topRight: "29.86°N / 77.89°E · LAST SCAN SITE",
-    bottomLeft: "EPSG:32644 · UTM ZONE 44N",
+    bottomLeft: "EPSG:32644 · UTM ZONE 44N · 29.86°N / 77.89°E",
     bottomRight: "FIG. 01 — LIVE TERRAIN SAMPLE",
   },
   ctas: {

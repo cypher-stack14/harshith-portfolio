@@ -18,12 +18,6 @@ export function Hero() {
       {/* Cartographic annotations pinned to the frame */}
       <p
         aria-hidden
-        className="eyebrow pointer-events-none absolute right-4 top-5 hidden text-ink-faint sm:right-6 md:block"
-      >
-        {hero.annotations.topRight}
-      </p>
-      <p
-        aria-hidden
         className="eyebrow pointer-events-none absolute bottom-5 left-4 hidden text-ink-faint sm:left-6 md:block"
       >
         {hero.annotations.bottomLeft}
@@ -38,13 +32,18 @@ export function Hero() {
       <div className="relative mx-auto flex min-h-[88svh] max-w-7xl flex-col justify-between px-4 pb-20 pt-14 sm:px-6 sm:pt-20">
         <div>
           <Reveal>
-            <p className="eyebrow tick pl-4 text-ink-faint">{hero.eyebrow}</p>
-          </Reveal>
-
-          <Reveal delay={0.05}>
-            <p className="eyebrow mt-6 inline-block border border-hairline-strong bg-paper/60 px-3 py-1.5 text-ink-soft backdrop-blur-sm">
-              {hero.microTag}
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-4">
+              <p className="eyebrow flex items-center gap-2.5 text-ink-soft">
+                <span aria-hidden className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+                </span>
+                {hero.microLeft}
+              </p>
+              <p className="eyebrow hidden text-ink-faint sm:block">
+                {hero.microRight}
+              </p>
+            </div>
           </Reveal>
 
           {/* Asymmetric masthead: each line indents further, the last
