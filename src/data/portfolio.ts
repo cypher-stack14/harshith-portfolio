@@ -148,13 +148,6 @@ export const work = {
   more: [
     {
       index: "04",
-      label: "FULL-STACK OPERATIONS",
-      title: "Veer Gokul Event Platform & FastAPI QR Check-In System",
-      description:
-        "Live countdown portal + high-throughput QR generation & entry/exit attendance scanner for the July 2026 Bharat Mandapam event.",
-    },
-    {
-      index: "05",
       label: "DATA & GEOSPATIAL ANALYTICS",
       title: "Crop Yield Prediction & Visualization App",
       description:
@@ -251,9 +244,9 @@ export const milestones = {
     },
     {
       marker: "SUMMER 2026",
-      title: "Production SaaS & Live Event Systems",
+      title: "Production SaaS Engineering",
       description:
-        "Shipped full-stack modules at 4SphereSolutions and deployed the Bharat Mandapam QR attendance infrastructure.",
+        "Shipped full-stack modules at 4SphereSolutions across Company Management, Bench Sales, and HR & Compliance workflows.",
     },
     {
       marker: "TODAY / NEXT",
